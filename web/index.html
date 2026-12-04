@@ -878,43 +878,11 @@
       </div>
     </div>
 
-    <!-- Right Column: Route Telemetry, Performance HUD, Algorithm Comparison & Logs -->
+    <!-- Right Column: Route Telemetry, Algorithm Comparison & Logs -->
     <div class="panel">
       <div class="panel-title">Active Route Telemetry</div>
       <div id="routeDetails" class="route-stats-box">
         <div>Select Origin/Destination and click <b>🧭 Compute Optimal Route</b>.</div>
-      </div>
-
-      <div class="panel-title">
-        <span>Comparative Performance HUD</span>
-        <span style="font-size:0.62rem; color:#22d3ee; -webkit-text-fill-color:#22d3ee; font-weight:600;">via ⚡ Shock Race</span>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card rose-card">
-          <span class="kpi-label">Static Baseline</span>
-          <span id="staticTime" class="kpi-value rose">-- min</span>
-        </div>
-        <div class="kpi-card highlight">
-          <span class="kpi-label">Adaptive GNN-LNN</span>
-          <span id="dynamicTime" class="kpi-value emerald">-- min</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Time Saved</span>
-          <span id="timeSaved" class="kpi-value blue">-- %</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Fuel Saved</span>
-          <span id="fuelSaved" class="kpi-value emerald">-- L</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">CO2 Avoided</span>
-          <span id="co2Saved" class="kpi-value emerald">-- kg</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Reroutes</span>
-          <span id="rerouteCount" class="kpi-value blue">0</span>
-        </div>
       </div>
 
       <div class="panel-title">
@@ -1732,7 +1700,6 @@
           <div><b>Est. Time:</b> ${data.total_time_min} min · <b>Dist:</b> ${data.total_distance_km} km</div>
           <div><b>Fuel:</b> ${data.total_fuel_liters} L · <b>CO2:</b> ${data.total_co2_kg} kg</div>
         `;
-        document.getElementById('dynamicTime').innerText = `${data.total_time_min.toFixed(2)} min`;
         addLog(`Computed optimal ${data.algorithm.toUpperCase()} route (${data.path.length - 1} hops, ${data.total_time_min}m).`, '#00f5a0');
       } catch (err) {
         addLog(`Route computation error: ${err.message}`, '#ff3366');
@@ -1800,18 +1767,11 @@
           currentOptimalPath = dynamicPath;
         }
 
-        animateKPI('staticTime', sim.static_strategy.time_min, ' min', 2);
-        animateKPI('dynamicTime', sim.dynamic_strategy.time_min, ' min', 2);
-        animateKPI('timeSaved', sim.metrics.time_saved_percent, '%', 1);
-        animateKPI('fuelSaved', sim.metrics.fuel_saved_liters, ' L', 2);
-        animateKPI('co2Saved', sim.metrics.co2_saved_kg, ' kg', 2);
-        document.getElementById('rerouteCount').innerText = sim.dynamic_strategy.reroute_events.length;
-
         document.getElementById('routeDetails').innerHTML = `
-          <div><b>Optimizer:</b> <span style="color:#22d3ee;">${algo.toUpperCase()} (Adaptive)</span></div>
+          <div><b>Optimizer:</b> <span style="color:#22d3ee;">${algo.toUpperCase()} (Adaptive Race)</span></div>
           <div><b>AI Path:</b> <span style="font-family:JetBrains Mono,monospace; font-size:0.72rem; color:#00f5a0;">${dynamicPath.join(' → ')}</span></div>
-          <div><b>Time:</b> ${sim.dynamic_strategy.time_min} min · <b>Dist:</b> ${sim.dynamic_strategy.distance_km} km</div>
-          <div><b>Fuel:</b> ${sim.dynamic_strategy.fuel_liters} L · <b>CO2:</b> ${sim.dynamic_strategy.co2_kg} kg</div>
+          <div><b>AI Time:</b> ${sim.dynamic_strategy.time_min} min vs <span style="color:#ff4d79;">Static ${sim.static_strategy.time_min} min</span></div>
+          <div><b>Saved:</b> <span style="color:#00f5a0;">${sim.metrics.time_saved_percent}% time</span> · ${sim.metrics.fuel_saved_liters} L fuel · ${sim.metrics.co2_saved_kg} kg CO2</div>
         `;
 
         if (interactive) {
@@ -1953,28 +1913,14 @@
       dynamicPath = [];
       animVehicles = [];
 
-      document.getElementById('staticTime').innerText = '-- min';
-      document.getElementById('dynamicTime').innerText = '-- min';
-      document.getElementById('timeSaved').innerText = '-- %';
-      document.getElementById('fuelSaved').innerText = '-- L';
-      document.getElementById('co2Saved').innerText = '-- kg';
-      document.getElementById('rerouteCount').innerText = '0';
       document.getElementById('algoCompareBox').innerHTML =
-        '<div>Click <b>Compare ACO / PSO / GA / Tabu</b> to benchmark all 4 metaheuristics.</div>';
+        '<div>Click <b>📊 Compare ACO / PSO / GA / Tabu</b> to benchmark all 4 metaheuristics.</div>';
       document.getElementById('routeDetails').innerHTML =
-        '<div>Select Origin/Destination and click <b>Compute Optimal Route</b>.</div>';
+        '<div>Select Origin/Destination and click <b>🧭 Compute Optimal Route</b>.</div>';
     }
 
     document.getElementById('originSelect').addEventListener('change', resetAnalysisPanels);
     document.getElementById('destSelect').addEventListener('change', resetAnalysisPanels);
-    document.getElementById('algoSelect').addEventListener('change', () => {
-      document.getElementById('staticTime').innerText = '-- min';
-      document.getElementById('dynamicTime').innerText = '-- min';
-      document.getElementById('timeSaved').innerText = '-- %';
-      document.getElementById('fuelSaved').innerText = '-- L';
-      document.getElementById('co2Saved').innerText = '-- kg';
-      document.getElementById('rerouteCount').innerText = '0';
-    });
 
     setInterval(updateTraffic, 3500);
     loadNetwork();
