@@ -1175,7 +1175,10 @@
         initFlowParticles();
         await updateTraffic();
         resizeCanvas();
-        await runAlgorithmComparison(false);
+        await Promise.all([
+          runAlgorithmComparison(false),
+          runShockSimulation(false)
+        ]);
       } catch (err) {
         console.error('Failed to load network:', err);
       }
@@ -1757,48 +1760,75 @@
       await updateTraffic();
     });
 
-    document.getElementById('btnSimulate').addEventListener('click', async () => {
-      const orig = parseInt(document.getElementById('originSelect').value);
-      const dest = parseInt(document.getElementById('destSelect').value);
-      const algo = document.getElementById('algoSelect').value;
+    async function runShockSimulation(interactive = true) {
+      const orig = parseInt(document.getElementById('originSelect').value || 0);
+      const dest = parseInt(document.getElementById('destSelect').value || 48);
+      const algo = document.getElementById('algoSelect').value || 'aco';
+      const btn = document.getElementById('btnSimulate');
 
-      addLog(`⚡ Launching 3D shock race (${algo.toUpperCase()}) from Node ${orig} → ${dest}...`, '#22d3ee');
-
-      const res = await fetch('/api/simulate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          origin: orig,
-          destination: dest,
-          algorithm: algo,
-          accident_u: null,
-          accident_v: null
-        })
-      });
-
-      const sim = await res.json();
-      staticPath = sim.static_strategy.path;
-      dynamicPath = sim.dynamic_strategy.path;
-      currentOptimalPath = dynamicPath;
-
-      animateKPI('staticTime', sim.static_strategy.time_min, ' min', 2);
-      animateKPI('dynamicTime', sim.dynamic_strategy.time_min, ' min', 2);
-      animateKPI('timeSaved', sim.metrics.time_saved_percent, '%', 1);
-      animateKPI('fuelSaved', sim.metrics.fuel_saved_liters, ' L', 2);
-      animateKPI('co2Saved', sim.metrics.co2_saved_kg, ' kg', 2);
-      document.getElementById('rerouteCount').innerText = sim.dynamic_strategy.reroute_events.length;
-
-      if (sim.dynamic_strategy.reroute_events.length > 0) {
-        sim.dynamic_strategy.reroute_events.forEach(evt => {
-          addLog(`🔄 Rerouted at Node ${evt.at_node} (${evt.timestamp_min}m): Avoided downstream shock, saved ~${evt.time_savings_min} min!`, '#00f5a0');
-        });
-      } else {
-        addLog(`Trip completed cleanly.`, '#22d3ee');
+      if (interactive) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="btn-ico">⏳</span> Simulating 3D Shock Race...`;
+        addLog(`⚡ Launching 3D shock race (${algo.toUpperCase()}) from Node ${orig} → ${dest}...`, '#22d3ee');
       }
 
-      await updateTraffic();
-      startRaceAnimation(staticPath, dynamicPath);
-    });
+      try {
+        const res = await fetch('/api/simulate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            origin: orig,
+            destination: dest,
+            algorithm: algo,
+            accident_u: null,
+            accident_v: null
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const sim = await res.json();
+        staticPath = sim.static_strategy.path || [];
+        dynamicPath = sim.dynamic_strategy.path || [];
+        if (interactive || currentOptimalPath.length === 0) {
+          currentOptimalPath = dynamicPath;
+        }
+
+        animateKPI('staticTime', sim.static_strategy.time_min, ' min', 2);
+        animateKPI('dynamicTime', sim.dynamic_strategy.time_min, ' min', 2);
+        animateKPI('timeSaved', sim.metrics.time_saved_percent, '%', 1);
+        animateKPI('fuelSaved', sim.metrics.fuel_saved_liters, ' L', 2);
+        animateKPI('co2Saved', sim.metrics.co2_saved_kg, ' kg', 2);
+        document.getElementById('rerouteCount').innerText = sim.dynamic_strategy.reroute_events.length;
+
+        document.getElementById('routeDetails').innerHTML = `
+          <div><b>Optimizer:</b> <span style="color:#22d3ee;">${algo.toUpperCase()} (Adaptive)</span></div>
+          <div><b>AI Path:</b> <span style="font-family:JetBrains Mono,monospace; font-size:0.72rem; color:#00f5a0;">${dynamicPath.join(' → ')}</span></div>
+          <div><b>Time:</b> ${sim.dynamic_strategy.time_min} min · <b>Dist:</b> ${sim.dynamic_strategy.distance_km} km</div>
+          <div><b>Fuel:</b> ${sim.dynamic_strategy.fuel_liters} L · <b>CO2:</b> ${sim.dynamic_strategy.co2_kg} kg</div>
+        `;
+
+        if (interactive) {
+          if (sim.dynamic_strategy.reroute_events.length > 0) {
+            sim.dynamic_strategy.reroute_events.forEach(evt => {
+              addLog(`🔄 Rerouted at Node ${evt.at_node} (${evt.timestamp_min}m): Avoided downstream shock, saved ~${evt.time_savings_min} min!`, '#00f5a0');
+            });
+          } else {
+            addLog(`Trip completed cleanly.`, '#22d3ee');
+          }
+          await updateTraffic();
+          startRaceAnimation(staticPath, dynamicPath);
+        }
+      } catch (err) {
+        addLog(`Simulation error: ${err.message}`, '#ff3366');
+      } finally {
+        if (interactive) {
+          btn.disabled = false;
+          btn.innerHTML = `<span class="btn-ico">⚡</span> Live 3D Shock & Reroute Race`;
+        }
+      }
+    }
+
+    document.getElementById('btnSimulate').addEventListener('click', () => runShockSimulation(true));
 
     async function runAlgorithmComparison(logResult = true) {
       const orig = parseInt(document.getElementById('originSelect').value || 0);
@@ -1904,8 +1934,15 @@
       });
     });
 
-    document.getElementById('originSelect').addEventListener('change', () => runAlgorithmComparison(false));
-    document.getElementById('destSelect').addEventListener('change', () => runAlgorithmComparison(false));
+    document.getElementById('originSelect').addEventListener('change', () => {
+      runAlgorithmComparison(false);
+      runShockSimulation(false);
+    });
+    document.getElementById('destSelect').addEventListener('change', () => {
+      runAlgorithmComparison(false);
+      runShockSimulation(false);
+    });
+    document.getElementById('algoSelect').addEventListener('change', () => runShockSimulation(false));
 
     setInterval(updateTraffic, 3500);
     loadNetwork();
