@@ -14,12 +14,12 @@
 
 - **Project Group No.:** 317
 - **Project Supervisor:** **Mr. GURPREET SINGH**, Assistant Professor
-- **Team Members:**
-  1. **Harshvardhan Bhardwaj** (Roll No: 31 / Univ Roll: 2315000953)
+- **Team Members & Contributors:**
+  1. **Harshvardhan Bhardwaj** (Roll No: 31 / Univ Roll: 2315000953) — [@Harshvardhancs27](https://github.com/Harshvardhancs27)
   2. **Jay Sarswat** (Roll No: 32 / Univ Roll: 2315001022)
   3. **Bhoomika Chaudhary** (Roll No: 24 / Univ Roll: 2315000623)
   4. **Sakshi Agrawal** (Roll No: 52 / Univ Roll: 2315001937)
-  5. **Anamika Pandey** (Roll No: 9 / Univ Roll: 2315000264)
+  5. **Anamika Pandey** (Roll No: 9 / Univ Roll: 2315000264) — [@anamikapandey9305](https://github.com/anamikapandey9305)
 
 ---
 
