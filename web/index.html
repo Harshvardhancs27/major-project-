@@ -3,25 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ST-GNN-LNN Swarm Navigation Command Center | GLA University</title>
+  <title>3D ST-GNN-LNN Swarm Navigation Command Center | GLA University</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #050814;
-      --bg-panel: rgba(13, 20, 40, 0.78);
-      --bg-card: rgba(19, 29, 56, 0.75);
-      --border-subtle: rgba(148, 163, 184, 0.14);
-      --border-glow: rgba(56, 189, 248, 0.35);
+      --bg-deep: #040713;
+      --bg-panel: rgba(11, 17, 38, 0.78);
+      --bg-card: rgba(17, 26, 56, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(34, 211, 238, 0.45);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --cyan: #38bdf8;
+      --cyan: #22d3ee;
+      --blue: #38bdf8;
       --indigo: #818cf8;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --rose: #f43f5e;
-      --purple: #a855f7;
+      --emerald: #00f5a0;
+      --amber: #ffbe0b;
+      --rose: #ff3366;
+      --purple: #c084fc;
+      --magenta: #e879f9;
     }
 
     * {
@@ -33,10 +35,10 @@
 
     body {
       background:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 38%),
-        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.08), transparent 45%),
-        var(--bg-deep);
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(232, 121, 249, 0.16), transparent 38%),
+        radial-gradient(circle at 52% 95%, rgba(0, 245, 160, 0.11), transparent 44%),
+        linear-gradient(160deg, #030612 0%, #090f26 55%, #0c0822 100%);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -44,16 +46,15 @@
       overflow-x: hidden;
     }
 
-    /* Custom Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.28); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(232, 121, 249, 0.55); }
 
     header {
-      background: rgba(7, 11, 25, 0.85);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(6, 10, 24, 0.86);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
       padding: 12px 24px;
       display: flex;
       justify-content: space-between;
@@ -61,7 +62,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.55), 0 1px 22px rgba(34, 211, 238, 0.08);
     }
 
     .brand {
@@ -71,30 +72,42 @@
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.25));
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(232, 121, 249, 0.28));
+      border: 1px solid rgba(34, 211, 238, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
+      font-size: 1.3rem;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.3), inset 0 0 12px rgba(232, 121, 249, 0.25);
+      animation: floatIcon 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
     }
 
     .header-left h1 {
-      font-size: 1.15rem;
+      font-size: 1.16rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #e879f9);
+      background: linear-gradient(90deg, #00f5a0, #22d3ee, #818cf8, #e879f9);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: auroraText 6s linear infinite;
+    }
+
+    @keyframes auroraText {
+      to { background-position: 200% center; }
     }
 
     .header-left p {
       font-size: 0.76rem;
-      color: var(--text-muted);
+      color: #a5b4fc;
       margin-top: 2px;
     }
 
@@ -109,35 +122,36 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(16, 185, 129, 0.12);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(0, 245, 160, 0.12);
+      color: #00f5a0;
+      border: 1px solid rgba(0, 245, 160, 0.45);
       padding: 5px 12px;
       border-radius: 9999px;
       font-size: 0.72rem;
       font-weight: 700;
       font-family: 'JetBrains Mono', monospace;
       letter-spacing: 0.04em;
+      box-shadow: 0 0 16px rgba(0, 245, 160, 0.18);
     }
 
     .pulse-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
-      animation: pulseGlow 1.6s infinite ease-in-out;
+      background: #00f5a0;
+      box-shadow: 0 0 12px #00f5a0;
+      animation: pulseGlow 1.5s infinite ease-in-out;
     }
 
     @keyframes pulseGlow {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.55; }
+      50% { transform: scale(1.5); opacity: 0.5; }
     }
 
     .badge {
-      background: rgba(56, 189, 248, 0.1);
+      background: rgba(34, 211, 238, 0.12);
       color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(34, 211, 238, 0.32);
       padding: 5px 11px;
       border-radius: 9999px;
       font-size: 0.73rem;
@@ -145,14 +159,14 @@
     }
 
     .badge.supervisor {
-      background: rgba(168, 85, 247, 0.12);
-      color: #c084fc;
-      border-color: rgba(168, 85, 247, 0.28);
+      background: rgba(232, 121, 249, 0.14);
+      color: var(--magenta);
+      border-color: rgba(232, 121, 249, 0.35);
     }
 
     .layout-container {
       display: grid;
-      grid-template-columns: 325px minmax(480px, 1fr) 365px;
+      grid-template-columns: 325px minmax(480px, 1fr) 375px;
       gap: 16px;
       padding: 16px 24px;
       flex: 1;
@@ -167,14 +181,14 @@
 
     .panel {
       background: var(--bg-panel);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 18px;
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      gap: 13px;
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       align-self: start;
     }
 
@@ -183,17 +197,19 @@
     }
 
     .panel-title {
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #cbd5e1;
+      letter-spacing: 0.09em;
+      background: linear-gradient(90deg, #e2e8f0, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
     }
 
     .control-group {
@@ -209,15 +225,15 @@
     }
 
     label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: #a5b4fc;
     }
 
     select {
       width: 100%;
-      background: rgba(7, 11, 25, 0.85);
-      border: 1px solid var(--border-subtle);
+      background: rgba(6, 10, 24, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 10px;
       color: var(--text-main);
       padding: 8px 10px;
@@ -228,17 +244,23 @@
 
     select:focus {
       border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
     }
 
     .slider-card {
-      background: rgba(7, 11, 25, 0.55);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.7), rgba(24, 33, 66, 0.55));
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 11px;
       padding: 8px 10px;
       display: flex;
       flex-direction: column;
       gap: 5px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .slider-card:hover {
+      border-color: rgba(34, 211, 238, 0.35);
+      transform: translateX(2px);
     }
 
     .slider-row {
@@ -246,7 +268,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.75rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
     }
 
     .slider-val {
@@ -260,18 +282,18 @@
       width: 100%;
       height: 5px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.2);
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.35), rgba(232, 121, 249, 0.35));
       outline: none;
     }
 
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      background: linear-gradient(135deg, #00f5a0, #22d3ee);
       cursor: pointer;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+      box-shadow: 0 0 12px rgba(0, 245, 160, 0.85);
       border: 2px solid #fff;
     }
 
@@ -284,66 +306,69 @@
     button {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: linear-gradient(135deg, #0284c7, #6366f1);
       color: white;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 10px 14px;
-      border-radius: 10px;
-      font-weight: 600;
+      border-radius: 11px;
+      font-weight: 700;
       font-size: 0.83rem;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, filter 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
     }
 
     button:hover {
-      filter: brightness(1.12);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      filter: brightness(1.15);
+      transform: perspective(500px) translateY(-2px) scale(1.01);
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.4);
     }
 
     button:active {
-      transform: translateY(0);
+      transform: translateY(0) scale(0.99);
     }
 
     button.btn-success {
-      background: linear-gradient(135deg, #059669, #10b981);
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.22);
+      background: linear-gradient(135deg, #059669, #00d992);
+      color: #022c22;
+      box-shadow: 0 6px 18px rgba(0, 245, 160, 0.25);
     }
-    button.btn-success:hover { box-shadow: 0 8px 22px rgba(16, 185, 129, 0.38); }
+    button.btn-success:hover { box-shadow: 0 10px 28px rgba(0, 245, 160, 0.45); }
 
     button.btn-purple {
-      background: linear-gradient(135deg, #7c3aed, #a855f7);
-      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.22);
+      background: linear-gradient(135deg, #7c3aed, #d946ef);
+      box-shadow: 0 6px 18px rgba(217, 70, 239, 0.25);
     }
-    button.btn-purple:hover { box-shadow: 0 8px 22px rgba(168, 85, 247, 0.4); }
+    button.btn-purple:hover { box-shadow: 0 10px 28px rgba(217, 70, 239, 0.45); }
 
     button.btn-danger {
-      background: linear-gradient(135deg, #be123c, #f43f5e);
-      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.22);
+      background: linear-gradient(135deg, #e11d48, #ff4d6d);
+      box-shadow: 0 6px 18px rgba(255, 51, 102, 0.25);
     }
-    button.btn-danger:hover { box-shadow: 0 8px 22px rgba(244, 63, 94, 0.4); }
+    button.btn-danger:hover { box-shadow: 0 10px 28px rgba(255, 51, 102, 0.48); }
 
     button.btn-secondary {
-      background: rgba(51, 65, 85, 0.7);
-      border-color: var(--border-subtle);
+      background: rgba(51, 65, 85, 0.72);
+      border-color: rgba(148, 163, 184, 0.25);
+      box-shadow: none;
     }
-    button.btn-secondary:hover { box-shadow: 0 6px 16px rgba(15, 23, 42, 0.5); }
+    button.btn-secondary:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.6); }
 
-    /* Center Interactive Map Column */
+    /* Center Interactive 3D Map Column */
     .map-wrapper {
       position: relative;
-      background: linear-gradient(180deg, rgba(8, 13, 28, 0.92), rgba(5, 8, 20, 0.96));
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      background: radial-gradient(circle at 50% 45%, rgba(22, 34, 74, 0.75), rgba(4, 7, 19, 0.98) 78%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
-      min-height: 580px;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65), 0 0 36px rgba(34, 211, 238, 0.08);
+      min-height: 600px;
     }
 
     .telemetry-strip {
@@ -351,22 +376,28 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
       padding: 10px 16px;
-      background: rgba(10, 16, 35, 0.9);
-      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(7, 12, 29, 0.92);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
     }
 
     .tele-stat {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(148, 163, 184, 0.1);
-      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(30, 41, 82, 0.45), rgba(15, 23, 42, 0.55));
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 11px;
       padding: 7px 10px;
       display: flex;
       flex-direction: column;
       gap: 2px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .tele-stat:hover {
+      transform: translateY(-1px);
+      border-color: rgba(34, 211, 238, 0.45);
     }
 
     .tele-label {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -374,28 +405,28 @@
 
     .tele-val {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--cyan);
     }
 
     .map-header {
       padding: 8px 16px;
-      background: rgba(13, 20, 40, 0.75);
-      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(11, 17, 38, 0.78);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 0.78rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       flex-wrap: wrap;
       gap: 8px;
     }
 
     .legend {
       display: flex;
-      gap: 12px;
-      font-size: 0.72rem;
+      gap: 11px;
+      font-size: 0.71rem;
       flex-wrap: wrap;
     }
 
@@ -403,27 +434,61 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      color: var(--text-muted);
+      color: #cbd5e1;
     }
 
     .legend-color {
       width: 12px;
       height: 4px;
       border-radius: 99px;
+      box-shadow: 0 0 8px currentColor;
     }
 
     .canvas-container {
       position: relative;
       flex: 1;
       width: 100%;
-      min-height: 470px;
+      min-height: 490px;
     }
 
     #graphCanvas {
       width: 100%;
       height: 100%;
       display: block;
-      cursor: crosshair;
+      cursor: grab;
+    }
+
+    #graphCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* 3D Camera Toolbar */
+    .cam-toolbar {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 15;
+    }
+
+    .cam-btn {
+      padding: 6px 10px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      border-radius: 8px;
+      background: rgba(8, 14, 34, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: #e2e8f0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .cam-btn.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(168, 85, 247, 0.32));
+      border-color: #22d3ee;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
     }
 
     /* Floating Map Tooltip */
@@ -431,65 +496,75 @@
       position: absolute;
       pointer-events: none;
       display: none;
-      background: rgba(7, 11, 25, 0.94);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-glow);
-      border-radius: 10px;
+      background: rgba(6, 10, 26, 0.95);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      border-radius: 11px;
       padding: 9px 12px;
       font-size: 0.74rem;
       color: var(--text-main);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
-      z-index: 20;
-      min-width: 165px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 18px rgba(34, 211, 238, 0.18);
+      z-index: 25;
+      min-width: 175px;
     }
 
     .map-hint {
       position: absolute;
       bottom: 10px;
       left: 14px;
-      background: rgba(7, 11, 25, 0.75);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 5px 10px;
+      background: rgba(6, 10, 26, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 9px;
+      padding: 6px 11px;
       font-size: 0.7rem;
-      color: var(--text-muted);
+      color: #cbd5e1;
       pointer-events: none;
+      backdrop-filter: blur(8px);
     }
 
-    /* Right HUD Cards */
+    /* Right HUD Cards with 3D Hover Tilt */
     .kpi-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 9px;
+      perspective: 900px;
     }
 
     .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(20, 30, 62, 0.85), rgba(10, 15, 34, 0.9));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 13px;
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 3px;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     }
 
     .kpi-card:hover {
       border-color: var(--border-glow);
-      transform: translateY(-1px);
+      transform: perspective(500px) translateY(-3px) rotateX(4deg);
+      box-shadow: 0 12px 26px rgba(34, 211, 238, 0.18);
     }
 
     .kpi-card.highlight {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.08));
-      border-color: rgba(16, 185, 129, 0.35);
+      background: linear-gradient(135deg, rgba(0, 245, 160, 0.16), rgba(34, 211, 238, 0.12));
+      border-color: rgba(0, 245, 160, 0.45);
+      box-shadow: 0 0 20px rgba(0, 245, 160, 0.12);
+    }
+
+    .kpi-card.rose-card {
+      background: linear-gradient(135deg, rgba(255, 51, 102, 0.14), rgba(15, 23, 42, 0.85));
+      border-color: rgba(255, 51, 102, 0.35);
     }
 
     .kpi-label {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .kpi-value {
@@ -499,9 +574,9 @@
       color: var(--text-main);
     }
 
-    .kpi-value.emerald { color: #34d399; }
-    .kpi-value.rose { color: #fb7185; }
-    .kpi-value.blue { color: var(--cyan); }
+    .kpi-value.emerald { color: #00f5a0; text-shadow: 0 0 12px rgba(0, 245, 160, 0.3); }
+    .kpi-value.rose { color: #ff4d79; text-shadow: 0 0 12px rgba(255, 77, 121, 0.3); }
+    .kpi-value.blue { color: var(--cyan); text-shadow: 0 0 12px rgba(34, 211, 238, 0.3); }
 
     /* Comparison Table */
     .compare-table {
@@ -516,50 +591,51 @@
       padding: 6px 5px;
       color: var(--cyan);
       font-weight: 700;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.3);
       font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       text-transform: uppercase;
     }
 
     .compare-table td {
       padding: 7px 5px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-      color: #e2e8f0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      color: #f1f5f9;
     }
 
     .compare-table tr.algo-row {
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background 0.15s, transform 0.15s;
     }
 
     .compare-table tr.algo-row:hover {
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(34, 211, 238, 0.15);
     }
 
     .compare-table tr.winner {
-      background: rgba(16, 185, 129, 0.1);
+      background: linear-gradient(90deg, rgba(0, 245, 160, 0.12), rgba(34, 211, 238, 0.06));
     }
 
     .winner-tag {
       display: inline-block;
-      background: rgba(16, 185, 129, 0.2);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(0, 245, 160, 0.22);
+      color: #00f5a0;
+      border: 1px solid rgba(0, 245, 160, 0.5);
       border-radius: 4px;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       padding: 1px 4px;
       margin-left: 4px;
       font-family: 'Inter', sans-serif;
+      font-weight: 800;
     }
 
     .reroute-log {
       max-height: 150px;
       overflow-y: auto;
       font-size: 0.74rem;
-      background: rgba(5, 8, 20, 0.8);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+      background: rgba(4, 7, 19, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 11px;
       padding: 8px;
       display: flex;
       flex-direction: column;
@@ -568,8 +644,8 @@
 
     .log-item {
       padding: 6px 8px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.03);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.035);
       border-left: 3px solid var(--amber);
       line-height: 1.35;
       animation: fadeSlide 0.25s ease-out;
@@ -581,12 +657,12 @@
     }
 
     .route-stats-box {
-      background: rgba(7, 11, 25, 0.6);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.7), rgba(20, 28, 58, 0.7));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 11px;
       padding: 10px;
       font-size: 0.78rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       display: flex;
       flex-direction: column;
       gap: 5px;
@@ -607,12 +683,12 @@
     <div class="brand">
       <div class="brand-icon">🛰️</div>
       <div class="header-left">
-        <h1>Dynamic Vehicle Route Optimization (GNN + LNN + Swarm AI)</h1>
-        <p>Continuous-Time Spatio-Temporal Traffic Intelligence | GLA University B.Tech (CSE) 2025–26</p>
+        <h1>3D Dynamic Vehicle Route Optimization (GNN + LNN + Swarm AI)</h1>
+        <p>Continuous-Time 3D Spatio-Temporal Traffic Command Center | GLA University B.Tech (CSE) 2025–26</p>
       </div>
     </div>
     <div class="badge-group">
-      <span class="live-pill"><span class="pulse-dot"></span> LIVE ODE TELEMETRY</span>
+      <span class="live-pill"><span class="pulse-dot"></span> LIVE 3D ODE TELEMETRY</span>
       <span class="badge">Group No. 317</span>
       <span class="badge supervisor">Supervisor: Mr. Gurpreet Singh</span>
     </div>
@@ -682,7 +758,7 @@
 
       <div class="btn-stack">
         <button id="btnFindRoute" class="btn-success">Compute Optimal Route</button>
-        <button id="btnSimulate">Run Live Shock & Reroute Race</button>
+        <button id="btnSimulate">Run Live 3D Shock & Reroute Race</button>
         <button id="btnCompareAlgos" class="btn-purple">Compare ACO / PSO / GA / Tabu</button>
       </div>
 
@@ -698,7 +774,7 @@
       </div>
     </div>
 
-    <!-- Center Column: Live Animated Graph Canvas -->
+    <!-- Center Column: Interactive 3D City & Road Graph Canvas -->
     <div class="map-wrapper">
       <div class="telemetry-strip">
         <div class="tele-stat">
@@ -707,33 +783,38 @@
         </div>
         <div class="tele-stat">
           <span class="tele-label">Avg Network Speed</span>
-          <span id="teleSpeed" class="tele-val" style="color:#34d399;">-- km/h</span>
+          <span id="teleSpeed" class="tele-val" style="color:#00f5a0;">-- km/h</span>
         </div>
         <div class="tele-stat">
           <span class="tele-label">Grid Congestion</span>
-          <span id="teleCong" class="tele-val" style="color:#fbbf24;">-- %</span>
+          <span id="teleCong" class="tele-val" style="color:#ffbe0b;">-- %</span>
         </div>
         <div class="tele-stat">
           <span class="tele-label">Active Incidents</span>
-          <span id="teleIncidents" class="tele-val" style="color:#fb7185;">0</span>
+          <span id="teleIncidents" class="tele-val" style="color:#ff3366;">0</span>
         </div>
       </div>
 
       <div class="map-header">
-        <span id="mapTitle">Road Network Spatio-Temporal Topology</span>
+        <span id="mapTitle">3D Metropolitan Road Graph</span>
         <div class="legend">
-          <div class="legend-item"><div class="legend-color" style="background:#10b981;"></div> Free Flow</div>
-          <div class="legend-item"><div class="legend-color" style="background:#f59e0b;"></div> Moderate</div>
-          <div class="legend-item"><div class="legend-color" style="background:#f43f5e;"></div> Congested</div>
-          <div class="legend-item"><div class="legend-color" style="background:#38bdf8;"></div> AI Route</div>
-          <div class="legend-item"><div class="legend-color" style="background:#fb7185;"></div> Static Path</div>
+          <div class="legend-item"><div class="legend-color" style="background:#00f5a0; color:#00f5a0;"></div> Free Flow</div>
+          <div class="legend-item"><div class="legend-color" style="background:#ffbe0b; color:#ffbe0b;"></div> Moderate</div>
+          <div class="legend-item"><div class="legend-color" style="background:#ff3366; color:#ff3366;"></div> Congested</div>
+          <div class="legend-item"><div class="legend-color" style="background:#22d3ee; color:#22d3ee;"></div> AI Route</div>
+          <div class="legend-item"><div class="legend-color" style="background:#e879f9; color:#e879f9;"></div> Destination</div>
         </div>
       </div>
 
       <div class="canvas-container">
+        <div class="cam-toolbar">
+          <button id="btnToggle3D" class="cam-btn active">3D Isometric</button>
+          <button id="btnAutoOrbit" class="cam-btn">Auto-Orbit</button>
+          <button id="btnResetCam" class="cam-btn">Reset View</button>
+        </div>
         <canvas id="graphCanvas"></canvas>
         <div id="mapTooltip"></div>
-        <div class="map-hint">Hover nodes/links for live telemetry · Click any road link to inject an incident</div>
+        <div class="map-hint">Drag to rotate 3D city · Scroll to zoom · Hover nodes/roads for telemetry · Click link to inject accident</div>
       </div>
     </div>
 
@@ -742,7 +823,7 @@
       <div class="panel-title">Comparative Performance HUD</div>
 
       <div class="kpi-grid">
-        <div class="kpi-card">
+        <div class="kpi-card rose-card">
           <span class="kpi-label">Static Baseline</span>
           <span id="staticTime" class="kpi-value rose">-- min</span>
         </div>
@@ -772,7 +853,7 @@
         <span>Innovation 1 · Algorithm Benchmark</span>
       </div>
       <div id="algoCompareBox" style="font-size:0.75rem; color:var(--text-muted); overflow-x:auto;">
-        <div>Click <b>Compare ACO / PSO / GA / Tabu</b> to evaluate all 4 metaheuristics live.</div>
+        <div>Loading live algorithm benchmark...</div>
       </div>
 
       <div class="panel-title">Active Route Telemetry</div>
@@ -782,7 +863,7 @@
 
       <div class="panel-title">Continuous Adaptation Stream</div>
       <div id="rerouteLog" class="reroute-log">
-        <div class="log-item" style="border-color:#38bdf8;">System ready. Continuous-time LNN & Swarm engine active.</div>
+        <div class="log-item" style="border-color:#22d3ee;">3D City Engine & Continuous LNN Swarm ready.</div>
       </div>
     </div>
   </div>
@@ -800,42 +881,200 @@
     let dynamicPath = [];
     let animVehicles = [];
     let flowParticles = [];
-    let bounds = { minX: 0, maxX: 11.0, minY: 0, maxY: 11.0 };
+    let cityBuildings = [];
+    let bounds = { minX: 0, maxX: 11.0, minY: 0, maxY: 11.0, cx: 5.5, cy: 5.5, span: 11.0 };
+
+    // 3D Camera State
+    let cam = {
+      yaw: -0.58,
+      pitch: 0.92,
+      zoom: 1.0,
+      is3D: true,
+      autoOrbit: false
+    };
+    let isDragging = false;
+    let dragMoved = false;
+    let lastMouse = { x: 0, y: 0 };
+
     let dashOffset = 0;
     let pulsePhase = 0;
     let hoveredNode = null;
     let hoveredEdge = null;
     let mousePos = { x: 0, y: 0 };
+    let projectedNodeCache = new Map();
 
     function resizeCanvas() {
       const container = canvas.parentElement;
       canvas.width = container.clientWidth;
-      canvas.height = Math.max(460, container.clientHeight);
+      canvas.height = Math.max(490, container.clientHeight);
     }
     window.addEventListener('resize', resizeCanvas);
 
-    function getCanvasCoords(node) {
-      const padding = 42;
-      const w = canvas.width - 2 * padding;
-      const h = canvas.height - 2 * padding;
-      const spanX = Math.max(0.1, bounds.maxX - bounds.minX);
-      const spanY = Math.max(0.1, bounds.maxY - bounds.minY);
-      const px = padding + ((node.x - bounds.minX) / spanX) * w;
-      const py = canvas.height - padding - ((node.y - bounds.minY) / spanY) * h;
-      return { x: px, y: py };
+    // True 3D Perspective + Isometric Rotation Projection
+    function project3D(wx, wy, wz = 0) {
+      const dx = (wx - bounds.cx) / Math.max(1.0, bounds.span * 0.5);
+      const dy = (wy - bounds.cy) / Math.max(1.0, bounds.span * 0.5);
+      const dz = wz;
+
+      // Rotate around vertical Z axis (yaw)
+      const cosY = Math.cos(cam.yaw);
+      const sinY = Math.sin(cam.yaw);
+      const rx = dx * cosY - dy * sinY;
+      const ry = dx * sinY + dy * cosY;
+
+      // Tilt camera (pitch: 0 = top-down 2D, ~0.95 = 3D tilted view)
+      const cosP = Math.cos(cam.pitch);
+      const sinP = Math.sin(cam.pitch);
+      const ty = ry * cosP - dz * sinP;
+      const tz = ry * sinP + dz * cosP;
+
+      const camDist = 3.8;
+      const perspective = camDist / Math.max(0.6, camDist + tz);
+      const baseScale = Math.min(canvas.width, canvas.height) * 0.42 * cam.zoom;
+
+      const sx = canvas.width * 0.5 + rx * baseScale * perspective;
+      const sy = canvas.height * 0.53 - ty * baseScale * perspective;
+
+      return { x: sx, y: sy, depth: tz, scale: perspective };
+    }
+
+    function generateCitySkyline() {
+      if (!networkData) return;
+      cityBuildings = [];
+      const xs = networkData.nodes.map(n => n.x);
+      const ys = networkData.nodes.map(n => n.y);
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+
+      // Place procedural 3D glass towers in city blocks between intersections
+      const gridStep = 1.8;
+      let seed = 17;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      }
+
+      const palettes = [
+        { top: 'rgba(34, 211, 238, 0.25)', left: 'rgba(15, 23, 52, 0.88)', right: 'rgba(24, 38, 82, 0.88)', rim: 'rgba(34, 211, 238, 0.48)' },
+        { top: 'rgba(168, 85, 247, 0.25)', left: 'rgba(22, 18, 52, 0.88)', right: 'rgba(36, 26, 78, 0.88)', rim: 'rgba(232, 121, 249, 0.45)' },
+        { top: 'rgba(56, 189, 248, 0.22)', left: 'rgba(12, 22, 46, 0.88)', right: 'rgba(20, 34, 70, 0.88)', rim: 'rgba(129, 140, 248, 0.45)' }
+      ];
+
+      for (let bx = minX + 0.9; bx < maxX - 0.4; bx += gridStep) {
+        for (let by = minY + 0.9; by < maxY - 0.4; by += gridStep) {
+          if (rand() < 0.22) continue; // Keep open plazas
+          const distCenter = Math.hypot(bx - bounds.cx, by - bounds.cy);
+          const height = Math.max(0.14, (0.55 - distCenter * 0.04) * (0.55 + rand() * 0.95));
+          const halfW = 0.26 + rand() * 0.14;
+          const pal = palettes[Math.floor(rand() * palettes.length)];
+          cityBuildings.push({
+            x: bx + (rand() - 0.5) * 0.25,
+            y: by + (rand() - 0.5) * 0.25,
+            hw: halfW,
+            h: height,
+            pal
+          });
+        }
+      }
+    }
+
+    function draw3DBox(b) {
+      const p00 = project3D(b.x - b.hw, b.y - b.hw, 0);
+      const p10 = project3D(b.x + b.hw, b.y - b.hw, 0);
+      const p11 = project3D(b.x + b.hw, b.y + b.hw, 0);
+      const p01 = project3D(b.x - b.hw, b.y + b.hw, 0);
+
+      const t00 = project3D(b.x - b.hw, b.y - b.hw, b.h);
+      const t10 = project3D(b.x + b.hw, b.y - b.hw, b.h);
+      const t11 = project3D(b.x + b.hw, b.y + b.hw, b.h);
+      const t01 = project3D(b.x - b.hw, b.y + b.hw, b.h);
+
+      const faces = [
+        { pts: [p00, p10, t10, t00], fill: b.pal.left, d: (p00.depth + p10.depth) * 0.5 },
+        { pts: [p10, p11, t11, t10], fill: b.pal.right, d: (p10.depth + p11.depth) * 0.5 },
+        { pts: [p11, p01, t01, t11], fill: b.pal.left, d: (p11.depth + p01.depth) * 0.5 },
+        { pts: [p01, p00, t00, t01], fill: b.pal.right, d: (p01.depth + p00.depth) * 0.5 }
+      ].sort((a, c) => c.d - a.d);
+
+      // Draw visible side faces (front 2 faces in back-to-front order)
+      faces.slice(2).forEach(f => {
+        ctx.beginPath();
+        ctx.moveTo(f.pts[0].x, f.pts[0].y);
+        for (let i = 1; i < f.pts.length; i++) ctx.lineTo(f.pts[i].x, f.pts[i].y);
+        ctx.closePath();
+        ctx.fillStyle = f.fill;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      });
+
+      // Glowing rooftop
+      ctx.beginPath();
+      ctx.moveTo(t00.x, t00.y);
+      ctx.lineTo(t10.x, t10.y);
+      ctx.lineTo(t11.x, t11.y);
+      ctx.lineTo(t01.x, t01.y);
+      ctx.closePath();
+      ctx.fillStyle = b.pal.top;
+      ctx.fill();
+      ctx.strokeStyle = b.pal.rim;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
+
+    function draw3DCityFloor() {
+      const pad = 1.2;
+      const minX = bounds.minX - pad, maxX = bounds.maxX + pad;
+      const minY = bounds.minY - pad, maxY = bounds.maxY + pad;
+
+      // Glowing platform outline
+      const c1 = project3D(minX, minY, -0.02);
+      const c2 = project3D(maxX, minY, -0.02);
+      const c3 = project3D(maxX, maxY, -0.02);
+      const c4 = project3D(minX, maxY, -0.02);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(c1.x, c1.y);
+      ctx.lineTo(c2.x, c2.y);
+      ctx.lineTo(c3.x, c3.y);
+      ctx.lineTo(c4.x, c4.y);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(8, 14, 34, 0.72)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Perspective floor grid lines
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+      ctx.lineWidth = 1;
+      for (let gx = Math.floor(minX); gx <= Math.ceil(maxX); gx += 1.5) {
+        const a = project3D(gx, minY, -0.01);
+        const b = project3D(gx, maxY, -0.01);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+      for (let gy = Math.floor(minY); gy <= Math.ceil(maxY); gy += 1.5) {
+        const a = project3D(minX, gy, -0.01);
+        const b = project3D(maxX, gy, -0.01);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
     function initFlowParticles() {
       if (!networkData) return;
       flowParticles = [];
       networkData.edges.forEach((edge, idx) => {
-        // 1 live traffic particle per 2 edges for clean, fast rendering
         if (idx % 2 === 0) {
-          flowParticles.push({
-            u: edge.u,
-            v: edge.v,
-            t: Math.random()
-          });
+          flowParticles.push({ u: edge.u, v: edge.v, t: Math.random() });
         }
       });
     }
@@ -847,15 +1086,17 @@
 
         const xs = networkData.nodes.map(n => n.x);
         const ys = networkData.nodes.map(n => n.y);
+        const minX = Math.min(...xs), maxX = Math.max(...xs);
+        const minY = Math.min(...ys), maxY = Math.max(...ys);
         bounds = {
-          minX: Math.min(...xs) - 0.35,
-          maxX: Math.max(...xs) + 0.35,
-          minY: Math.min(...ys) - 0.35,
-          maxY: Math.max(...ys) + 0.35
+          minX, maxX, minY, maxY,
+          cx: (minX + maxX) * 0.5,
+          cy: (minY + maxY) * 0.5,
+          span: Math.max(maxX - minX, maxY - minY, 1.0)
         };
 
         document.getElementById('mapTitle').innerText =
-          `Metropolitan Road Graph (${networkData.nodes.length} Intersections · ${networkData.edges.length} Directed Links)`;
+          `3D Metropolitan Graph (${networkData.nodes.length} Intersections · ${networkData.edges.length} Links)`;
 
         const origSel = document.getElementById('originSelect');
         const destSel = document.getElementById('destSelect');
@@ -870,6 +1111,7 @@
         origSel.value = 0;
         destSel.value = networkData.nodes.length - 1;
 
+        generateCitySkyline();
         initFlowParticles();
         await updateTraffic();
         resizeCanvas();
@@ -903,73 +1145,75 @@
       }
     }
 
-    function drawBackgroundGrid() {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.04)';
-      ctx.lineWidth = 1;
-      const step = 36;
-      for (let x = 0; x < canvas.width; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
-        ctx.stroke();
-      }
-      for (let y = 0; y < canvas.height; y += step) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
     function renderFrame() {
       pulsePhase += 0.06;
-      dashOffset -= 0.75;
+      dashOffset -= 0.9;
+      if (cam.autoOrbit && !isDragging) {
+        cam.yaw += 0.004;
+      }
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawBackgroundGrid();
 
       if (networkData) {
         const nodeMap = new Map(networkData.nodes.map(n => [n.id, n]));
+        projectedNodeCache.clear();
 
-        // 1. Draw Road Edges
-        networkData.edges.forEach(edge => {
+        // 1. 3D City Floor Grid
+        draw3DCityFloor();
+
+        // Precompute base node projections
+        networkData.nodes.forEach(n => {
+          projectedNodeCache.set(n.id, project3D(n.x, n.y, 0.02));
+        });
+
+        // 2. Painter-sorted 3D City Skyline Buildings (only visible height when in 3D mode)
+        if (cam.is3D && cam.pitch > 0.15) {
+          const sortedBuildings = cityBuildings
+            .map(b => ({ b, depth: project3D(b.x, b.y, 0).depth }))
+            .sort((a, c) => c.depth - a.depth);
+          sortedBuildings.forEach(item => draw3DBox(item.b));
+        }
+
+        // 3. Draw 3D Road Links (Arterials slightly elevated)
+        const sortedEdges = networkData.edges.map(edge => {
           const uNode = nodeMap.get(edge.u);
           const vNode = nodeMap.get(edge.v);
-          if (!uNode || !vNode) return;
+          const z = edge.road_type === 'arterial' && cam.is3D ? 0.05 : 0.02;
+          const p1 = project3D(uNode.x, uNode.y, z);
+          const p2 = project3D(vNode.x, vNode.y, z);
+          return { edge, p1, p2, depth: (p1.depth + p2.depth) * 0.5 };
+        }).sort((a, b) => b.depth - a.depth);
 
-          const p1 = getCanvasCoords(uNode);
-          const p2 = getCanvasCoords(vNode);
+        sortedEdges.forEach(({ edge, p1, p2 }) => {
           const edgeKey = `${edge.u}->${edge.v}`;
           const traffic = trafficData[edgeKey];
           const isHovered = hoveredEdge && hoveredEdge.u === edge.u && hoveredEdge.v === edge.v;
 
-          let strokeColor = 'rgba(56, 189, 248, 0.35)';
-          let lineWidth = edge.road_type === 'arterial' ? 3.2 : 2.1;
+          let strokeColor = 'rgba(56, 189, 248, 0.4)';
+          let lineWidth = edge.road_type === 'arterial' ? 3.5 : 2.1;
 
           if (traffic) {
             if (traffic.is_incident) {
-              strokeColor = '#f43f5e';
+              strokeColor = '#ff3366';
               lineWidth = 5.5;
             } else if (traffic.speed_kmh > 50) {
-              strokeColor = 'rgba(16, 185, 129, 0.52)';
+              strokeColor = 'rgba(0, 245, 160, 0.58)';
             } else if (traffic.speed_kmh > 30) {
-              strokeColor = 'rgba(245, 158, 11, 0.65)';
+              strokeColor = 'rgba(255, 190, 11, 0.72)';
             } else {
-              strokeColor = 'rgba(239, 68, 68, 0.75)';
+              strokeColor = 'rgba(255, 51, 102, 0.8)';
             }
           }
 
           if (isHovered) {
-            lineWidth += 2.5;
+            lineWidth += 3;
             strokeColor = '#ffffff';
           }
 
           ctx.save();
           if (traffic && traffic.is_incident) {
-            ctx.shadowColor = '#f43f5e';
-            ctx.shadowBlur = 12;
+            ctx.shadowColor = '#ff3366';
+            ctx.shadowBlur = 14;
           }
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
@@ -979,176 +1223,251 @@
           ctx.stroke();
           ctx.restore();
 
-          // Incident pulsing shockwave marker
+          // 3D Vertical Crimson Beacon on Accident Links
           if (traffic && traffic.is_incident) {
-            const mx = (p1.x + p2.x) / 2;
-            const my = (p1.y + p2.y) / 2;
-            const ringR = 7 + (Math.sin(pulsePhase * 1.5) + 1) * 5;
+            const uNode = nodeMap.get(edge.u);
+            const vNode = nodeMap.get(edge.v);
+            const mx = (uNode.x + vNode.x) * 0.5;
+            const my = (uNode.y + vNode.y) * 0.5;
+            const base = project3D(mx, my, 0.04);
+            const top = project3D(mx, my, cam.is3D ? 0.55 : 0.04);
+
+            ctx.save();
+            const grad = ctx.createLinearGradient(base.x, base.y, top.x, top.y);
+            grad.addColorStop(0, '#ff3366');
+            grad.addColorStop(1, 'rgba(255, 51, 102, 0)');
             ctx.beginPath();
-            ctx.arc(mx, my, ringR, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(244, 63, 94, ${0.7 - (ringR - 7) / 16})`;
+            ctx.moveTo(base.x, base.y);
+            ctx.lineTo(top.x, top.y);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            const ringR = 8 + (Math.sin(pulsePhase * 1.6) + 1) * 6;
+            ctx.beginPath();
+            ctx.arc(base.x, base.y, ringR, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(255, 51, 102, ${0.75 - (ringR - 8) / 20})`;
             ctx.lineWidth = 2;
             ctx.stroke();
 
             ctx.beginPath();
-            ctx.arc(mx, my, 6, 0, Math.PI * 2);
-            ctx.fillStyle = '#e11d48';
+            ctx.arc(top.x, top.y, 7, 0, Math.PI * 2);
+            ctx.fillStyle = '#ff3366';
+            ctx.shadowColor = '#ff3366';
+            ctx.shadowBlur = 14;
             ctx.fill();
             ctx.fillStyle = '#fff';
-            ctx.font = 'bold 9px Inter, sans-serif';
+            ctx.font = 'bold 10px Inter, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('!', mx, my);
+            ctx.fillText('!', top.x, top.y);
+            ctx.restore();
           }
         });
 
-        // 2. Ambient Flowing Traffic Particles
+        // 4. Live Ambient Traffic Flow Sparks in 3D
         flowParticles.forEach(pt => {
           const uNode = nodeMap.get(pt.u);
           const vNode = nodeMap.get(pt.v);
           if (!uNode || !vNode) return;
           const traffic = trafficData[`${pt.u}->${pt.v}`];
           const spd = traffic ? traffic.speed_kmh : 50;
-          const stepRate = traffic && traffic.is_incident ? 0.001 : (spd / 7000);
+          const stepRate = traffic && traffic.is_incident ? 0.001 : (spd / 6500);
           pt.t = (pt.t + stepRate) % 1.0;
 
-          const p1 = getCanvasCoords(uNode);
-          const p2 = getCanvasCoords(vNode);
-          const x = p1.x + (p2.x - p1.x) * pt.t;
-          const y = p1.y + (p2.y - p1.y) * pt.t;
+          const wx = uNode.x + (vNode.x - uNode.x) * pt.t;
+          const wy = uNode.y + (vNode.y - uNode.y) * pt.t;
+          const p = project3D(wx, wy, cam.is3D ? 0.06 : 0.02);
 
           ctx.beginPath();
-          ctx.arc(x, y, 1.8, 0, Math.PI * 2);
-          ctx.fillStyle = traffic && traffic.is_incident ? '#fb7185' : 'rgba(226, 232, 240, 0.7)';
+          ctx.arc(p.x, p.y, 2.0 * p.scale, 0, Math.PI * 2);
+          ctx.fillStyle = traffic && traffic.is_incident ? '#ff4d79' : '#e0f2fe';
           ctx.fill();
         });
 
-        // 3. Static Baseline Path (Red)
+        // 5. Static Baseline Path (Elevated Hot Rose Ribbon)
         if (staticPath.length > 1) {
           ctx.save();
           ctx.beginPath();
           staticPath.forEach((id, i) => {
-            const p = getCanvasCoords(nodeMap.get(id));
-            if (i === 0) ctx.moveTo(p.x + 3, p.y + 3);
-            else ctx.lineTo(p.x + 3, p.y + 3);
+            const n = nodeMap.get(id);
+            const p = project3D(n.x, n.y, cam.is3D ? 0.11 : 0.03);
+            if (i === 0) ctx.moveTo(p.x + 2, p.y + 2);
+            else ctx.lineTo(p.x + 2, p.y + 2);
           });
-          ctx.strokeStyle = 'rgba(244, 63, 94, 0.78)';
-          ctx.lineWidth = 4;
-          ctx.shadowColor = 'rgba(244, 63, 94, 0.5)';
-          ctx.shadowBlur = 10;
+          ctx.strokeStyle = 'rgba(255, 51, 102, 0.85)';
+          ctx.lineWidth = 4.2;
+          ctx.shadowColor = '#ff3366';
+          ctx.shadowBlur = 12;
           ctx.stroke();
           ctx.restore();
         }
 
-        // 4. Optimal / Adaptive Swarm Path (Glowing Animated Cyan)
+        // 6. Optimal / Adaptive AI Route (Elevated Glowing Cyan/Mint Skyway)
         if (currentOptimalPath.length > 1) {
+          const elevZ = cam.is3D ? 0.17 : 0.04;
           ctx.save();
-          // Outer soft glow
+          // Ground shadow projection
+          if (cam.is3D) {
+            ctx.beginPath();
+            currentOptimalPath.forEach((id, i) => {
+              const n = nodeMap.get(id);
+              const p = project3D(n.x, n.y, 0.02);
+              if (i === 0) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            });
+            ctx.strokeStyle = 'rgba(34, 211, 238, 0.18)';
+            ctx.lineWidth = 8;
+            ctx.stroke();
+          }
+
+          // Outer neon halo
           ctx.beginPath();
           currentOptimalPath.forEach((id, i) => {
-            const p = getCanvasCoords(nodeMap.get(id));
+            const n = nodeMap.get(id);
+            const p = project3D(n.x, n.y, elevZ);
             if (i === 0) ctx.moveTo(p.x, p.y);
             else ctx.lineTo(p.x, p.y);
           });
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+          ctx.strokeStyle = 'rgba(34, 211, 238, 0.32)';
           ctx.lineWidth = 10;
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
           ctx.stroke();
 
-          // Animated flowing core dash
+          // Animated core neon flow
           ctx.beginPath();
           currentOptimalPath.forEach((id, i) => {
-            const p = getCanvasCoords(nodeMap.get(id));
+            const n = nodeMap.get(id);
+            const p = project3D(n.x, n.y, elevZ);
             if (i === 0) ctx.moveTo(p.x, p.y);
             else ctx.lineTo(p.x, p.y);
           });
-          ctx.strokeStyle = '#38bdf8';
+          ctx.strokeStyle = '#22d3ee';
           ctx.lineWidth = 4.5;
-          ctx.setLineDash([10, 6]);
+          ctx.setLineDash([12, 6]);
           ctx.lineDashOffset = dashOffset;
-          ctx.shadowColor = '#38bdf8';
-          ctx.shadowBlur = 14;
+          ctx.shadowColor = '#22d3ee';
+          ctx.shadowBlur = 16;
           ctx.stroke();
           ctx.restore();
         }
 
-        // 5. Intersection Nodes
+        // 7. Painter-Sorted 3D Intersection Nodes & Light Pillars
         const origId = parseInt(document.getElementById('originSelect').value);
         const destId = parseInt(document.getElementById('destSelect').value);
 
-        networkData.nodes.forEach(node => {
-          const p = getCanvasCoords(node);
+        const sortedNodes = networkData.nodes.map(node => ({
+          node,
+          p: projectedNodeCache.get(node.id)
+        })).sort((a, b) => b.p.depth - a.p.depth);
+
+        sortedNodes.forEach(({ node, p }) => {
           const isOrig = origId === node.id;
           const isDest = destId === node.id;
           const isHov = hoveredNode && hoveredNode.id === node.id;
-          const radius = (isOrig || isDest) ? 11.5 : (isHov ? 9.5 : 6.8);
+          const radius = ((isOrig || isDest) ? 10.5 : (isHov ? 9.0 : 6.2)) * p.scale;
 
+          // 3D Vertical Light Beacon for Origin & Destination
           if (isOrig || isDest) {
-            const halo = radius + 4 + Math.sin(pulsePhase) * 2.5;
+            const beamTop = project3D(node.x, node.y, cam.is3D ? 0.72 : 0.04);
+            const beamColor = isOrig ? '#00f5a0' : '#e879f9';
+            const beamRgba = isOrig ? 'rgba(0, 245, 160,' : 'rgba(232, 121, 249,';
+
+            ctx.save();
+            const grad = ctx.createLinearGradient(p.x, p.y, beamTop.x, beamTop.y);
+            grad.addColorStop(0, `${beamRgba} 0.9)`);
+            grad.addColorStop(1, `${beamRgba} 0.0)`);
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(beamTop.x, beamTop.y);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 4.5;
+            ctx.stroke();
+
+            const halo = radius + 4 + Math.sin(pulsePhase) * 3;
             ctx.beginPath();
             ctx.arc(p.x, p.y, halo, 0, Math.PI * 2);
-            ctx.strokeStyle = isOrig ? 'rgba(16, 185, 129, 0.55)' : 'rgba(168, 85, 247, 0.55)';
+            ctx.strokeStyle = `${beamRgba} 0.65)`;
             ctx.lineWidth = 2;
             ctx.stroke();
+
+            // Floating tag above beacon
+            ctx.fillStyle = beamColor;
+            ctx.font = 'bold 10px JetBrains Mono, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(isOrig ? 'ORIGIN' : 'GOAL', beamTop.x, beamTop.y - 6);
+            ctx.restore();
           }
 
           ctx.save();
           ctx.beginPath();
           ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
           if (isOrig) {
-            ctx.fillStyle = '#10b981';
-            ctx.shadowColor = '#10b981';
-            ctx.shadowBlur = 14;
+            ctx.fillStyle = '#00f5a0';
+            ctx.shadowColor = '#00f5a0';
+            ctx.shadowBlur = 16;
           } else if (isDest) {
-            ctx.fillStyle = '#a855f7';
-            ctx.shadowColor = '#a855f7';
-            ctx.shadowBlur = 14;
+            ctx.fillStyle = '#e879f9';
+            ctx.shadowColor = '#e879f9';
+            ctx.shadowBlur = 16;
           } else {
-            ctx.fillStyle = node.has_signal ? '#1e3a8a' : '#334155';
+            ctx.fillStyle = node.has_signal ? '#1d4ed8' : '#334155';
           }
           ctx.fill();
-          ctx.strokeStyle = isHov ? '#38bdf8' : 'rgba(255, 255, 255, 0.85)';
+          ctx.strokeStyle = isHov ? '#22d3ee' : 'rgba(255, 255, 255, 0.88)';
           ctx.lineWidth = isHov ? 2.5 : 1.3;
           ctx.stroke();
           ctx.restore();
 
-          ctx.fillStyle = '#f8fafc';
-          ctx.font = `600 ${isOrig || isDest ? 10 : 8.5}px JetBrains Mono, monospace`;
+          ctx.fillStyle = isOrig ? '#022c22' : '#f8fafc';
+          ctx.font = `700 ${Math.max(7.5, (isOrig || isDest ? 9.5 : 8) * p.scale)}px JetBrains Mono, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(node.id, p.x, p.y);
         });
 
-        // 6. Animated Dual Race Vehicles
+        // 8. Animated Dual 3D Racing Vehicles
         animVehicles.forEach(veh => {
-          if (veh.idx < veh.points.length - 1) {
+          if (veh.idx < veh.worldPts.length - 1) {
             veh.t += veh.speed;
-            const p1 = veh.points[veh.idx];
-            const p2 = veh.points[veh.idx + 1];
-            veh.x = p1.x + (p2.x - p1.x) * veh.t;
-            veh.y = p1.y + (p2.y - p1.y) * veh.t;
             if (veh.t >= 1.0) {
               veh.idx++;
               veh.t = 0;
             }
           }
+          const idx = Math.min(veh.idx, veh.worldPts.length - 1);
+          const nextIdx = Math.min(idx + 1, veh.worldPts.length - 1);
+          const pA = veh.worldPts[idx];
+          const pB = veh.worldPts[nextIdx];
+          const wx = pA.x + (pB.x - pA.x) * veh.t;
+          const wy = pA.y + (pB.y - pA.y) * veh.t;
+          const pv = project3D(wx, wy, cam.is3D ? veh.z : 0.05);
 
           ctx.save();
+          // Ground shadow
+          if (cam.is3D) {
+            const ps = project3D(wx, wy, 0.02);
+            ctx.beginPath();
+            ctx.arc(ps.x, ps.y, 7 * ps.scale, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+            ctx.fill();
+          }
+
           ctx.beginPath();
-          ctx.arc(veh.x, veh.y, 9, 0, Math.PI * 2);
+          ctx.arc(pv.x, pv.y, 9.5 * pv.scale, 0, Math.PI * 2);
           ctx.fillStyle = veh.color;
           ctx.shadowColor = veh.color;
-          ctx.shadowBlur = 16;
+          ctx.shadowBlur = 18;
           ctx.fill();
           ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 2.2;
           ctx.stroke();
 
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 9px JetBrains Mono, monospace';
+          ctx.font = 'bold 9.5px JetBrains Mono, monospace';
           ctx.textAlign = 'center';
-          ctx.fillText(veh.label, veh.x, veh.y - 14);
+          ctx.fillText(veh.label, pv.x, pv.y - 15 * pv.scale);
           ctx.restore();
         });
       }
@@ -1156,7 +1475,22 @@
       requestAnimationFrame(renderFrame);
     }
 
-    // Distance from point to segment for canvas edge hover/click
+    // 3D Orbit & Zoom Interactions
+    canvas.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      dragMoved = false;
+      lastMouse = { x: e.clientX, y: e.clientY };
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      cam.zoom = Math.max(0.6, Math.min(2.1, cam.zoom - e.deltaY * 0.0008));
+    }, { passive: false });
+
     function distToSegment(p, v, w) {
       const l2 = (v.x - w.x) ** 2 + (v.y - w.y) ** 2;
       if (l2 === 0) return Math.hypot(p.x - v.x, p.y - v.y);
@@ -1166,6 +1500,19 @@
     }
 
     canvas.addEventListener('mousemove', (e) => {
+      if (isDragging) {
+        const dx = e.clientX - lastMouse.x;
+        const dy = e.clientY - lastMouse.y;
+        if (Math.hypot(dx, dy) > 3) dragMoved = true;
+        cam.yaw += dx * 0.008;
+        cam.pitch = Math.max(0.0, Math.min(1.25, cam.pitch + dy * 0.006));
+        cam.is3D = cam.pitch > 0.15;
+        document.getElementById('btnToggle3D').classList.toggle('active', cam.is3D);
+        document.getElementById('btnToggle3D').innerText = cam.is3D ? '3D Isometric' : '2D Top-Down';
+        lastMouse = { x: e.clientX, y: e.clientY };
+        return;
+      }
+
       if (!networkData) return;
       const rect = canvas.getBoundingClientRect();
       mousePos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
@@ -1174,19 +1521,19 @@
       hoveredEdge = null;
 
       for (const node of networkData.nodes) {
-        const p = getCanvasCoords(node);
-        if (Math.hypot(mousePos.x - p.x, mousePos.y - p.y) < 12) {
+        const p = projectedNodeCache.get(node.id);
+        if (p && Math.hypot(mousePos.x - p.x, mousePos.y - p.y) < 13) {
           hoveredNode = node;
           break;
         }
       }
 
       if (!hoveredNode) {
-        const nodeMap = new Map(networkData.nodes.map(n => [n.id, n]));
-        let bestDist = 7;
+        let bestDist = 8;
         for (const edge of networkData.edges) {
-          const p1 = getCanvasCoords(nodeMap.get(edge.u));
-          const p2 = getCanvasCoords(nodeMap.get(edge.v));
+          const p1 = projectedNodeCache.get(edge.u);
+          const p2 = projectedNodeCache.get(edge.v);
+          if (!p1 || !p2) continue;
           const d = distToSegment(mousePos, p1, p2);
           if (d < bestDist) {
             bestDist = d;
@@ -1197,28 +1544,28 @@
 
       if (hoveredNode) {
         tooltip.style.display = 'block';
-        tooltip.style.left = `${Math.min(canvas.width - 180, mousePos.x + 14)}px`;
+        tooltip.style.left = `${Math.min(canvas.width - 185, mousePos.x + 14)}px`;
         tooltip.style.top = `${Math.max(10, mousePos.y - 10)}px`;
         tooltip.innerHTML = `
-          <div style="font-weight:700; color:#38bdf8;">Intersection #${hoveredNode.id}</div>
+          <div style="font-weight:700; color:#22d3ee;">Intersection #${hoveredNode.id}</div>
           <div>Type: ${hoveredNode.node_type}</div>
-          <div>Signalized: ${hoveredNode.has_signal ? 'Yes' : 'Priority'}</div>
+          <div>Signal: ${hoveredNode.has_signal ? 'Traffic Signal' : 'Priority'}</div>
           <div>Coords: (${hoveredNode.x}, ${hoveredNode.y})</div>
         `;
       } else if (hoveredEdge) {
         const tr = trafficData[`${hoveredEdge.u}->${hoveredEdge.v}`];
         tooltip.style.display = 'block';
-        tooltip.style.left = `${Math.min(canvas.width - 190, mousePos.x + 14)}px`;
+        tooltip.style.left = `${Math.min(canvas.width - 195, mousePos.x + 14)}px`;
         tooltip.style.top = `${Math.max(10, mousePos.y - 10)}px`;
         tooltip.innerHTML = `
-          <div style="font-weight:700; color:${tr && tr.is_incident ? '#fb7185' : '#34d399'};">
+          <div style="font-weight:700; color:${tr && tr.is_incident ? '#ff3366' : '#00f5a0'};">
             Road Link ${hoveredEdge.u} &rarr; ${hoveredEdge.v}
           </div>
-          <div>Type: ${hoveredEdge.road_type} (${hoveredEdge.lanes} lanes)</div>
+          <div>Class: ${hoveredEdge.road_type} (${hoveredEdge.lanes} lanes)</div>
           <div>Length: ${hoveredEdge.length_km} km</div>
           ${tr ? `<div>Live Speed: <b>${tr.speed_kmh} km/h</b></div>
                   <div>Density: ${tr.density_vpk} vpk · Cong: ${(tr.congestion_index * 100).toFixed(0)}%</div>
-                  <div style="color:#fbbf24; margin-top:3px;">Click link to inject accident</div>` : ''}
+                  <div style="color:#ffbe0b; margin-top:3px;">Click link to inject accident</div>` : ''}
         `;
       } else {
         tooltip.style.display = 'none';
@@ -1232,6 +1579,7 @@
     });
 
     canvas.addEventListener('click', async () => {
+      if (dragMoved) return;
       if (hoveredEdge) {
         const { u, v } = hoveredEdge;
         await fetch('/api/incident', {
@@ -1239,9 +1587,37 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ u, v, severity: 0.92, duration_min: 40.0 })
         });
-        addLog(`🚨 Accident injected on clicked road link ${u} → ${v} (92% capacity drop)!`, '#f43f5e');
+        addLog(`🚨 Accident injected on link ${u} → ${v} (92% capacity drop)!`, '#ff3366');
         await updateTraffic();
       }
+    });
+
+    // Camera Toolbar Buttons
+    document.getElementById('btnToggle3D').addEventListener('click', () => {
+      cam.is3D = !cam.is3D;
+      cam.pitch = cam.is3D ? 0.92 : 0.0;
+      cam.yaw = cam.is3D ? -0.58 : 0.0;
+      const btn = document.getElementById('btnToggle3D');
+      btn.classList.toggle('active', cam.is3D);
+      btn.innerText = cam.is3D ? '3D Isometric' : '2D Top-Down';
+    });
+
+    document.getElementById('btnAutoOrbit').addEventListener('click', () => {
+      cam.autoOrbit = !cam.autoOrbit;
+      if (cam.autoOrbit && !cam.is3D) {
+        cam.is3D = true;
+        cam.pitch = 0.92;
+        document.getElementById('btnToggle3D').classList.add('active');
+        document.getElementById('btnToggle3D').innerText = '3D Isometric';
+      }
+      document.getElementById('btnAutoOrbit').classList.toggle('active', cam.autoOrbit);
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => {
+      cam = { yaw: -0.58, pitch: 0.92, zoom: 1.0, is3D: true, autoOrbit: false };
+      document.getElementById('btnToggle3D').classList.add('active');
+      document.getElementById('btnToggle3D').innerText = '3D Isometric';
+      document.getElementById('btnAutoOrbit').classList.remove('active');
     });
 
     function animateKPI(elId, targetVal, suffix, decimals = 2) {
@@ -1285,14 +1661,14 @@
         animVehicles = [];
 
         document.getElementById('routeDetails').innerHTML = `
-          <div><b>Optimizer:</b> <span style="color:#38bdf8;">${data.algorithm.toUpperCase()}</span></div>
-          <div><b>Path:</b> <span style="font-family:JetBrains Mono,monospace; font-size:0.72rem;">${data.path.join(' → ')}</span></div>
+          <div><b>Optimizer:</b> <span style="color:#22d3ee;">${data.algorithm.toUpperCase()}</span></div>
+          <div><b>Path:</b> <span style="font-family:JetBrains Mono,monospace; font-size:0.72rem; color:#00f5a0;">${data.path.join(' → ')}</span></div>
           <div><b>Est. Time:</b> ${data.total_time_min} min · <b>Dist:</b> ${data.total_distance_km} km</div>
           <div><b>Fuel:</b> ${data.total_fuel_liters} L · <b>CO2:</b> ${data.total_co2_kg} kg</div>
         `;
-        addLog(`Computed optimal ${data.algorithm.toUpperCase()} route (${data.path.length - 1} hops, ${data.total_time_min}m).`, '#10b981');
+        addLog(`Computed optimal ${data.algorithm.toUpperCase()} route (${data.path.length - 1} hops, ${data.total_time_min}m).`, '#00f5a0');
       } catch (err) {
-        addLog('Route computation error.', '#f43f5e');
+        addLog('Route computation error.', '#ff3366');
       }
     });
 
@@ -1311,13 +1687,13 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ u, v, severity: 0.92, duration_min: 40.0 })
       });
-      addLog(`🚨 Accident injected on link ${u} → ${v} (92% capacity reduction)!`, '#f43f5e');
+      addLog(`🚨 Accident injected on link ${u} → ${v} (92% capacity drop)!`, '#ff3366');
       await updateTraffic();
     });
 
     document.getElementById('btnClearIncidents').addEventListener('click', async () => {
       await fetch('/api/clear_incident', { method: 'POST' });
-      addLog('✅ All incidents cleared. Network recovering to free-flow speeds.', '#10b981');
+      addLog('✅ All incidents cleared. Network recovering to free-flow speeds.', '#00f5a0');
       await updateTraffic();
     });
 
@@ -1326,7 +1702,7 @@
       const dest = parseInt(document.getElementById('destSelect').value);
       const algo = document.getElementById('algoSelect').value;
 
-      addLog(`⚡ Launching side-by-side shock race (${algo.toUpperCase()}) from Node ${orig} → ${dest}...`, '#38bdf8');
+      addLog(`⚡ Launching 3D shock race (${algo.toUpperCase()}) from Node ${orig} → ${dest}...`, '#22d3ee');
 
       const res = await fetch('/api/simulate', {
         method: 'POST',
@@ -1354,10 +1730,10 @@
 
       if (sim.dynamic_strategy.reroute_events.length > 0) {
         sim.dynamic_strategy.reroute_events.forEach(evt => {
-          addLog(`🔄 Rerouted at Node ${evt.at_node} (${evt.timestamp_min}m): Avoided downstream shock, saved ~${evt.time_savings_min} min!`, '#10b981');
+          addLog(`🔄 Rerouted at Node ${evt.at_node} (${evt.timestamp_min}m): Avoided downstream shock, saved ~${evt.time_savings_min} min!`, '#00f5a0');
         });
       } else {
-        addLog(`Trip completed cleanly.`, '#38bdf8');
+        addLog(`Trip completed cleanly.`, '#22d3ee');
       }
 
       await updateTraffic();
@@ -1368,9 +1744,9 @@
       const orig = parseInt(document.getElementById('originSelect').value || 0);
       const dest = parseInt(document.getElementById('destSelect').value || 48);
       const box = document.getElementById('algoCompareBox');
-      box.innerHTML = `<div style="padding:8px; color:#38bdf8;">Running ACO, PSO, GA & Tabu Search...</div>`;
+      box.innerHTML = `<div style="padding:8px; color:#22d3ee;">Running ACO, PSO, GA & Tabu Search...</div>`;
       if (logResult) {
-        addLog(`📊 Benchmarking ACO, PSO, Genetic Algorithm, and Tabu Search (${orig} → ${dest})...`, '#a855f7');
+        addLog(`📊 Benchmarking ACO, PSO, Genetic Algorithm, and Tabu Search (${orig} → ${dest})...`, '#e879f9');
       }
 
       try {
@@ -1381,12 +1757,15 @@
         const maxCost = Math.max(...data.algorithms.map(a => a.composite_cost), 0.1);
         const rows = data.algorithms.map((a, idx) => {
           const pct = Math.max(15, Math.round((a.composite_cost / maxCost) * 100));
+          const barGrad = idx === 0
+            ? 'linear-gradient(90deg, #00f5a0, #22d3ee)'
+            : 'linear-gradient(90deg, #38bdf8, #a855f7)';
           return `
             <tr class="algo-row ${idx === 0 ? 'winner' : ''}" data-path='${JSON.stringify(a.path)}' title="Click to preview path: ${a.path.join(' → ')}">
               <td style="font-weight:700;">
                 ${a.algorithm.toUpperCase()}${idx === 0 ? '<span class="winner-tag">BEST</span>' : ''}
-                <div style="margin-top:3px; height:3px; width:100%; background:rgba(148,163,184,0.18); border-radius:99px; overflow:hidden;">
-                  <div style="height:100%; width:${pct}%; background:${idx === 0 ? '#10b981' : '#38bdf8'};"></div>
+                <div style="margin-top:3px; height:3.5px; width:100%; background:rgba(148,163,184,0.18); border-radius:99px; overflow:hidden;">
+                  <div style="height:100%; width:${pct}%; background:${barGrad};"></div>
                 </div>
               </td>
               <td>${a.composite_cost}</td>
@@ -1412,7 +1791,7 @@
             </thead>
             <tbody>${rows}</tbody>
           </table>
-          <div style="font-size:0.68rem; color:#94a3b8; margin-top:6px;">Click any row to highlight its path on the live map.</div>
+          <div style="font-size:0.68rem; color:#a5b4fc; margin-top:6px;">Click any row to highlight its 3D route on the map.</div>
         `;
 
         document.querySelectorAll('.algo-row').forEach(row => {
@@ -1428,18 +1807,18 @@
             currentOptimalPath = data.algorithms[0].path;
           }
           if (logResult) {
-            addLog(`🏆 Winner: ${data.algorithms[0].name} (Cost: ${data.algorithms[0].composite_cost}, Latency: ${data.algorithms[0].latency_ms}ms)`, '#10b981');
+            addLog(`🏆 Winner: ${data.algorithms[0].name} (Cost: ${data.algorithms[0].composite_cost}, Latency: ${data.algorithms[0].latency_ms}ms)`, '#00f5a0');
           }
         }
       } catch (err) {
-        box.innerHTML = `<div style="color:#fb7185; padding:6px;">Comparison error: ${err.message}</div>`;
-        if (logResult) addLog('Algorithm comparison failed.', '#f43f5e');
+        box.innerHTML = `<div style="color:#ff3366; padding:6px;">Comparison error: ${err.message}</div>`;
+        if (logResult) addLog('Algorithm comparison failed.', '#ff3366');
       }
     }
 
     document.getElementById('btnCompareAlgos').addEventListener('click', () => runAlgorithmComparison(true));
 
-    function addLog(msg, color = '#f59e0b') {
+    function addLog(msg, color = '#ffbe0b') {
       const log = document.getElementById('rerouteLog');
       const item = document.createElement('div');
       item.className = 'log-item';
@@ -1450,12 +1829,12 @@
 
     function startRaceAnimation(sPath, dPath) {
       const nodeMap = new Map(networkData.nodes.map(n => [n.id, n]));
-      const sNodes = sPath.map(id => getCanvasCoords(nodeMap.get(id)));
-      const dNodes = dPath.map(id => getCanvasCoords(nodeMap.get(id)));
+      const sWorld = sPath.map(id => ({ x: nodeMap.get(id).x, y: nodeMap.get(id).y }));
+      const dWorld = dPath.map(id => ({ x: nodeMap.get(id).x, y: nodeMap.get(id).y }));
 
       animVehicles = [
-        { label: 'STATIC', color: '#f43f5e', points: sNodes, idx: 0, t: 0, speed: 0.012, x: sNodes[0].x, y: sNodes[0].y },
-        { label: 'AI-SWARM', color: '#10b981', points: dNodes, idx: 0, t: 0, speed: 0.022, x: dNodes[0].x, y: dNodes[0].y }
+        { label: 'STATIC', color: '#ff3366', worldPts: sWorld, idx: 0, t: 0, speed: 0.012, z: 0.13 },
+        { label: 'AI-SWARM', color: '#00f5a0', worldPts: dWorld, idx: 0, t: 0, speed: 0.022, z: 0.19 }
       ];
     }
 
