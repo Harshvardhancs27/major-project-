@@ -913,7 +913,7 @@
         <span>Innovation 1 · Algorithm Benchmark</span>
       </div>
       <div id="algoCompareBox" style="font-size:0.75rem; color:var(--text-muted); overflow-x:auto;">
-        <div>Loading live algorithm benchmark...</div>
+        <div>Click <b>Compare ACO / PSO / GA / Tabu</b> to benchmark all 4 metaheuristics.</div>
       </div>
 
       <div class="panel-title">Active Route Telemetry</div>
@@ -1175,10 +1175,6 @@
         initFlowParticles();
         await updateTraffic();
         resizeCanvas();
-        await Promise.all([
-          runAlgorithmComparison(false),
-          runShockSimulation(false)
-        ]);
       } catch (err) {
         console.error('Failed to load network:', err);
       }
@@ -1702,6 +1698,9 @@
       const orig = parseInt(document.getElementById('originSelect').value);
       const dest = parseInt(document.getElementById('destSelect').value);
       const algo = document.getElementById('algoSelect').value;
+      const btn = document.getElementById('btnFindRoute');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="btn-ico">⏳</span> Computing Route...`;
 
       try {
         const res = await fetch('/api/route', {
@@ -1717,6 +1716,7 @@
             w_fuel: parseFloat(document.getElementById('wFuel').value)
           })
         });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         const data = await res.json();
         currentOptimalPath = data.path;
@@ -1731,7 +1731,10 @@
         `;
         addLog(`Computed optimal ${data.algorithm.toUpperCase()} route (${data.path.length - 1} hops, ${data.total_time_min}m).`, '#00f5a0');
       } catch (err) {
-        addLog('Route computation error.', '#ff3366');
+        addLog(`Route computation error: ${err.message}`, '#ff3366');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span class="btn-ico">🧭</span> Compute Optimal Route`;
       }
     });
 
@@ -1834,6 +1837,9 @@
       const orig = parseInt(document.getElementById('originSelect').value || 0);
       const dest = parseInt(document.getElementById('destSelect').value || 48);
       const box = document.getElementById('algoCompareBox');
+      const btn = document.getElementById('btnCompareAlgos');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="btn-ico">⏳</span> Comparing Algorithms...`;
       box.innerHTML = `<div style="padding:8px; color:#22d3ee;">Running ACO, PSO, GA & Tabu Search...</div>`;
       if (logResult) {
         addLog(`📊 Benchmarking ACO, PSO, Genetic Algorithm, and Tabu Search (${orig} → ${dest})...`, '#e879f9');
@@ -1903,6 +1909,9 @@
       } catch (err) {
         box.innerHTML = `<div style="color:#ff3366; padding:6px;">Comparison error: ${err.message}</div>`;
         if (logResult) addLog('Algorithm comparison failed.', '#ff3366');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span class="btn-ico">📊</span> Compare ACO / PSO / GA / Tabu`;
       }
     }
 
@@ -1934,15 +1943,34 @@
       });
     });
 
-    document.getElementById('originSelect').addEventListener('change', () => {
-      runAlgorithmComparison(false);
-      runShockSimulation(false);
+    function resetAnalysisPanels() {
+      currentOptimalPath = [];
+      staticPath = [];
+      dynamicPath = [];
+      animVehicles = [];
+
+      document.getElementById('staticTime').innerText = '-- min';
+      document.getElementById('dynamicTime').innerText = '-- min';
+      document.getElementById('timeSaved').innerText = '-- %';
+      document.getElementById('fuelSaved').innerText = '-- L';
+      document.getElementById('co2Saved').innerText = '-- kg';
+      document.getElementById('rerouteCount').innerText = '0';
+      document.getElementById('algoCompareBox').innerHTML =
+        '<div>Click <b>Compare ACO / PSO / GA / Tabu</b> to benchmark all 4 metaheuristics.</div>';
+      document.getElementById('routeDetails').innerHTML =
+        '<div>Select Origin/Destination and click <b>Compute Optimal Route</b>.</div>';
+    }
+
+    document.getElementById('originSelect').addEventListener('change', resetAnalysisPanels);
+    document.getElementById('destSelect').addEventListener('change', resetAnalysisPanels);
+    document.getElementById('algoSelect').addEventListener('change', () => {
+      document.getElementById('staticTime').innerText = '-- min';
+      document.getElementById('dynamicTime').innerText = '-- min';
+      document.getElementById('timeSaved').innerText = '-- %';
+      document.getElementById('fuelSaved').innerText = '-- L';
+      document.getElementById('co2Saved').innerText = '-- kg';
+      document.getElementById('rerouteCount').innerText = '0';
     });
-    document.getElementById('destSelect').addEventListener('change', () => {
-      runAlgorithmComparison(false);
-      runShockSimulation(false);
-    });
-    document.getElementById('algoSelect').addEventListener('change', () => runShockSimulation(false));
 
     setInterval(updateTraffic, 3500);
     loadNetwork();
