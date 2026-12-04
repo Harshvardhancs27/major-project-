@@ -878,9 +878,17 @@
       </div>
     </div>
 
-    <!-- Right Column: Performance HUD, Algorithm Comparison & Logs -->
+    <!-- Right Column: Route Telemetry, Performance HUD, Algorithm Comparison & Logs -->
     <div class="panel">
-      <div class="panel-title">Comparative Performance HUD</div>
+      <div class="panel-title">Active Route Telemetry</div>
+      <div id="routeDetails" class="route-stats-box">
+        <div>Select Origin/Destination and click <b>🧭 Compute Optimal Route</b>.</div>
+      </div>
+
+      <div class="panel-title">
+        <span>Comparative Performance HUD</span>
+        <span style="font-size:0.62rem; color:#22d3ee; -webkit-text-fill-color:#22d3ee; font-weight:600;">via ⚡ Shock Race</span>
+      </div>
 
       <div class="kpi-grid">
         <div class="kpi-card rose-card">
@@ -913,12 +921,7 @@
         <span>Innovation 1 · Algorithm Benchmark</span>
       </div>
       <div id="algoCompareBox" style="font-size:0.75rem; color:var(--text-muted); overflow-x:auto;">
-        <div>Click <b>Compare ACO / PSO / GA / Tabu</b> to benchmark all 4 metaheuristics.</div>
-      </div>
-
-      <div class="panel-title">Active Route Telemetry</div>
-      <div id="routeDetails" class="route-stats-box">
-        <div>Select Origin/Destination and click <b>Compute Optimal Route</b>.</div>
+        <div>Click <b>📊 Compare ACO / PSO / GA / Tabu</b> to benchmark all 4 metaheuristics.</div>
       </div>
 
       <div class="panel-title">Continuous Adaptation Stream</div>
@@ -1729,6 +1732,7 @@
           <div><b>Est. Time:</b> ${data.total_time_min} min · <b>Dist:</b> ${data.total_distance_km} km</div>
           <div><b>Fuel:</b> ${data.total_fuel_liters} L · <b>CO2:</b> ${data.total_co2_kg} kg</div>
         `;
+        document.getElementById('dynamicTime').innerText = `${data.total_time_min.toFixed(2)} min`;
         addLog(`Computed optimal ${data.algorithm.toUpperCase()} route (${data.path.length - 1} hops, ${data.total_time_min}m).`, '#00f5a0');
       } catch (err) {
         addLog(`Route computation error: ${err.message}`, '#ff3366');
